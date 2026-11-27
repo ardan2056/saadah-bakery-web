@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Produk — Sa'adah Bakery &amp; Cafe</title>
+<meta name="description" content="Katalog menu lengkap Sa'adah Bakery: Roti Boy 11 rasa, Cromboloni crispy, Pizza roti, Donat, Roti klasik, dan Minuman Kafe. Pesan langsung via WhatsApp.">
+<meta name="theme-color" content="#7A431D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#7A431D;
+  --primary-hover:#5F3213;
+  --dark:#2B170B;
+  --darker:#1E1007;
+  --brown:#8A5326;
+  --cream:#FDFBF7;
+  --gray-bg:#F8F4EE;
+  --line:#E8DDD1;
+  --text-main:#2D1F16;
+  --text-muted:#786455;
+  --accent-gold:#C58F5B;
+  --wa-green:#25D366;
+  --wa-green-dark:#1EBE5D;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--text-main);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+
+
+/* navbar */
+header{background:var(--primary);position:sticky;top:0;z-index:90;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.nav-container{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;flex-direction:column;color:#fff;text-decoration:none}
+.logo-title{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1;display:flex;align-items:center;gap:4px}
+.logo-title svg{width:18px;height:18px;fill:#fff}
+.logo-sub{font-size:10.5px;font-weight:700;letter-spacing:2.5px;color:#F0D9C8;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14.5px;font-weight:600}
+.nav-links a{color:#fff;transition:opacity .2s}
+.nav-links a:hover{opacity:.85}
+.nav-links a.active{font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.btn-pesan-nav{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);color:#fff;font-size:13.5px;font-weight:700;transition:all .2s}
+.btn-pesan-nav:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.btn-pesan-nav svg{width:16px;height:16px;fill:currentColor}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:6px}
+
+@media (max-width:860px){
+  .burger{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--primary);flex-direction:column;padding:22px;border-top:1px solid rgba(255,255,255,.15);box-shadow:0 12px 24px rgba(0,0,0,.15);gap:16px}
+  .nav-links.open{display:flex}
+}
+
+/* page banner */
+.page-header{background:var(--gray-bg);border-bottom:1px solid var(--line);padding:36px 0 30px;text-align:center}
+.page-header h1{font-size:32px;font-weight:800;color:var(--dark);margin-bottom:6px}
+.page-header p{color:var(--text-muted);font-size:15px;max-width:600px;margin:0 auto}
+
+/* catalog toolbar */
+.catalog-section{padding:40px 0 80px}
+.catalog-toolbar{display:flex;flex-direction:column;gap:18px;margin-bottom:32px}
+.search-box{max-width:500px;margin:0 auto;width:100%;position:relative}
+.search-box input{width:100%;padding:13px 20px 13px 44px;border-radius:999px;border:1.5px solid var(--line);font-size:15px;font-family:inherit;outline:none;transition:border-color .2s}
+.search-box input:focus{border-color:var(--primary)}
+.search-box svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text-muted)}
+
+.cat-tabs{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:6px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding:4px 6px 10px;
+  max-width:100%;
+  justify-content:center;
+}
+.cat-tabs::-webkit-scrollbar{display:none}
+@media (max-width:960px){
+  .cat-tabs{
+    justify-content:flex-start;
+    padding:4px 16px 10px;
+  }
+}
+.tab-btn{
+  white-space:nowrap;
+  flex-shrink:0;
+  padding:7px 13px;
+  border-radius:999px;
+  border:1.5px solid var(--line);
+  background:#fff;
+  color:var(--text-muted);
+  font-weight:600;
+  font-size:12.5px;
+  cursor:pointer;
+  transition:all .2s;
+  font-family:inherit;
+}
+.tab-btn:hover{border-color:var(--primary);color:var(--primary)}
+.tab-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(122,67,29,.25)}
+
+/* product grid */
+.product-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:14px;color:var(--text-muted)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));gap:22px}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:all .25s ease;position:relative}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(43,23,11,.08);border-color:var(--accent-gold)}
+.card-thumb{position:relative;height:180px;background:#F5ECE2;overflow:hidden}
+.card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.product-card:hover .card-thumb img{transform:scale(1.06)}
+.card-badge{position:absolute;top:10px;left:10px;background:rgba(30,16,7,.85);color:var(--accent-gold);font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;backdrop-filter:blur(3px)}
+.card-content{padding:18px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
+.card-content h3{font-size:17px;font-weight:700;color:var(--dark);line-height:1.3}
+.card-desc{font-size:12.5px;color:var(--text-muted);line-height:1.45;flex-grow:1}
+.card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:12px;margin-top:8px;border-top:1px dashed var(--line)}
+.card-price{font-size:17px;font-weight:800;color:var(--primary)}
+.btn-add{background:var(--primary);color:#fff;font-weight:600;font-size:13px;padding:8px 16px;border-radius:8px;border:0;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-add:hover{background:var(--primary-hover)}
+
+/* cart floating bar */
+.cart-floating{position:sticky;bottom:20px;z-index:80;margin-top:30px}
+.cart-bar{background:linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);color:#fff;border-radius:20px;padding:16px 24px;box-shadow:0 14px 34px rgba(0,0,0,.3);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border:1px solid rgba(197,143,91,.25)}
+.cart-info strong{font-size:16px;display:block}
+.cart-info small{color:#E6D5C1;font-size:13px}
+.cart-price{font-size:20px;font-weight:800;color:var(--accent-gold)}
+.btn-cart-view{background:transparent;border:1.5px solid var(--accent-gold);color:var(--accent-gold);font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:13.5px}
+.btn-cart-view:hover{background:rgba(197,143,91,.15)}
+.btn-cart-wa{background:var(--wa-green);color:#fff;font-weight:700;padding:11px 22px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;font-size:14px;transition:background .2s}
+.btn-cart-wa:hover{background:var(--wa-green-dark)}
+
+/* modal cart */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;backdrop-filter:blur(3px);align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal-card{background:#fff;width:100%;max-width:500px;max-height:85vh;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.modal-header{background:var(--dark);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+.modal-header h3{font-size:18px;margin:0}
+.modal-close{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.modal-body{padding:20px;overflow-y:auto;flex-grow:1}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
+.cart-row-title{font-weight:600;font-size:14.5px}
+.cart-row-price{font-size:12.5px;color:var(--text-muted)}
+.qty-ctrl{display:flex;align-items:center;gap:8px}
+.qty-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.qty-btn:hover{background:var(--gray-bg)}
+.modal-footer{padding:18px 22px;background:var(--gray-bg);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+
+/* footer */
+footer{background:var(--darker);color:#C4B2A2;font-size:13.5px;padding:40px 0 24px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:#E6D5C1}
+.footer-links a:hover{color:#fff}
+
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* GSAP Word Reveal Animation Styling - Total Isolation */
+.word-wrap {
+  display: inline-block !important;
+  overflow: hidden !important;
+  vertical-align: top !important;
+  margin: 0 0.25em 0 0 !important;
+  padding: 0 !important;
+  line-height: inherit !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+.word-wrap:last-child {
+  margin-right: 0 !important;
+}
+.word-wrap .word-inner {
+  display: inline-block !important;
+  transform: translateY(115%);
+  opacity: 0;
+  will-change: transform, opacity;
+  line-height: inherit !important;
+  text-transform: inherit !important;
+  letter-spacing: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Motion Card Physics & Hover */
+.motion-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
+  will-change: transform, box-shadow;
+}
+.motion-card:hover {
+  transform: translateY(-8px) scale(1.018) !important;
+  box-shadow: 0 18px 40px rgba(43,23,11,.15) !important;
+}
+.motion-card img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.motion-card:hover img {
+  transform: scale(1.08) !important;
+}
+
+</style>
+</head>
+<body>
+
+
+
+<!-- Header -->
+<header>
+  <div class="wrap">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-title">
+          Sa'adah
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </span>
+        <span class="logo-sub">BAKERY</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="produk.html" class="active">Produk</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="outlet.html">Outlet Kami</a>
+        <a href="https://wa.me/628125544777" target="_blank" rel="noopener" class="btn-pesan-nav">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+          Pesan Sekarang
+        </a>
+      </div>
+
+      <button class="burger" aria-label="Toggle Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="wrap">
+    <h1>Katalog Menu Sa'adah Bakery</h1>
+    <p>Pilih roti favorit Anda, tambahkan ke keranjang, dan langsung kirim pesanan ke WhatsApp admin toko dalam satu klik.</p>
+  </div>
+</div>
+
+<!-- Fresh Tray Showcase Banner -->
+<div style="background:var(--gray-bg);padding:24px 0 0;border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div style="background:#fff;border-radius:24px;border:1px solid var(--line);overflow:hidden;box-shadow:0 8px 24px rgba(43,23,11,.05);display:grid;grid-template-columns:1.2fr 1fr;align-items:center">
+      <div style="height:260px;overflow:hidden;position:relative">
+        <img src="assets/products/saadah-tray-wide-banner.jpg" alt="Nampan Roti Fresh Saadah Bakery" style="width:100%;height:100%;object-fit:cover">
+        <div style="position:absolute;bottom:12px;left:12px;background:rgba(30,16,7,.85);color:#fff;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px;backdrop-filter:blur(4px);display:inline-flex;align-items:center;gap:6px">
+          <span style="color:#25D366">●</span> Foto Asli Display Roti Sa'adah
+        </div>
+      </div>
+      <div style="padding:28px 32px;display:flex;flex-direction:column;gap:10px">
+        <span style="font-size:12px;font-weight:700;color:var(--primary);letter-spacing:1.5px;text-transform:uppercase">DAPUR FRESH SETIAP HARI</span>
+        <h2 style="font-size:22px;font-weight:800;color:var(--dark);margin:0;line-height:1.25">Roti Hangat Siap Antar &amp; Dine-in</h2>
+        <p style="font-size:13.5px;color:var(--text-muted);margin:0;line-height:1.5">Dipanggang setiap pagi di Batu Ampar, Balikpapan dengan tekstur lembut dan isian melimpah. Bersertifikat resmi Halal Indonesia ID67020020653634.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+          <span style="background:var(--gray-bg);border:1px solid var(--line);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--dark)">55+ Pilihan Menu</span>
+          <span style="background:var(--gray-bg);border:1px solid var(--line);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--dark)">Mulai Rp5.000</span>
+          <span style="background:var(--gray-bg);border:1px solid var(--line);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;color:var(--dark)">Halal Resmi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Catalog Section -->
+<section class="catalog-section">
+  <div class="wrap">
+    
+    <div class="catalog-toolbar">
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Cari menu... (misal: Boy, Coklat, Pizza, Cromboloni)">
+      </div>
+
+      <div class="cat-tabs" id="catTabs">
+        <button class="tab-btn active" data-cat="Semua">Semua Menu</button>
+        <button class="tab-btn" data-cat="Snack Box Acara">🍱 Snack Box</button>
+        <button class="tab-btn" data-cat="Roti Boy">Roti Boy</button>
+        <button class="tab-btn" data-cat="Donat & Pastry">Donat &amp; Cromboloni</button>
+        <button class="tab-btn" data-cat="Asin & Pizza">Roti Asin &amp; Pizza</button>
+        <button class="tab-btn" data-cat="Cokelat & Karakter">Cokelat &amp; Karakter</button>
+        <button class="tab-btn" data-cat="Klasik & Pisang">Manis &amp; Pisang</button>
+        <button class="tab-btn" data-cat="Kopi & Minuman">Kopi &amp; Kafe</button>
+      </div>
+    </div>
+
+    <div class="product-meta">
+      <span id="productCounter">Memuat menu...</span>
+      <span style="font-weight:600;color:var(--primary)">Harga mulai Rp5.000 / pcs</span>
+    </div>
+
+    <!-- CS - Caffee Sa'adah Banner -->
+    <div id="cafeBanner" style="display:none;background:linear-gradient(135deg, #FAF3EC 0%, #F5E8DC 100%);border:1px solid rgba(122,62,24,.18);border-radius:18px;padding:20px 24px;margin-bottom:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div style="width:50px;height:50px;border-radius:14px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">☕</div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--primary);letter-spacing:1px;text-transform:uppercase">UNIT MINUMAN RESMI</div>
+          <h3 style="font-size:18px;font-weight:800;color:var(--dark);margin:2px 0 4px">CS - Caffee Sa'adah Balikpapan</h3>
+          <p style="font-size:13.5px;color:var(--text-muted);margin:0">Racikan barista autentik: Kopi Aren Suaren, Brown Butter Pandan, Cheesecake Strawberry, &amp; Signature Mocktails.</p>
+        </div>
+      </div>
+      <a href="https://www.instagram.com/cs.caffeesaadah/" target="_blank" rel="noopener" style="background:var(--primary);color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;box-shadow:0 4px 12px rgba(122,62,24,.2)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Follow IG @cs.caffeesaadah ↗
+      </a>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- Floating Cart Bar -->
+    <div class="cart-floating" id="cartSection" style="display:none">
+      <div class="cart-bar">
+        <div class="cart-info">
+          <strong>Keranjang Pesanan: <span id="cartCount">0</span> Item</strong>
+          <small id="cartSummary">Belum ada item dipilih</small>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div class="cart-price" id="cartTotal">Rp0</div>
+          <button class="btn-cart-view" type="button" onclick="openCartModal()">Rincian Pesanan</button>
+          <a href="#" id="orderBtn" class="btn-cart-wa" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+            Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modal Cart Details -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Daftar Pesanan Anda</h3>
+      <button class="modal-close" onclick="closeCartModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modalCartItems"></div>
+    <div class="modal-footer">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:600;color:var(--text-muted)">Total Pembayaran:</span>
+        <strong style="font-size:22px;color:var(--primary)" id="modalTotal">Rp0</strong>
+      </div>
+      <a href="#" id="modalWaBtn" class="btn-cart-wa" target="_blank" rel="noopener" style="justify-content:center;padding:13px">
+        Kirim Format Pesanan ke WhatsApp
+      </a>
+      <button type="button" onclick="clearCart()" style="background:none;border:0;color:var(--text-muted);font-size:13px;cursor:pointer;text-align:center">
+        Kosongkan Keranjang
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap footer-wrap">
+    <div>
+      <b>Sa'adah Bakery &amp; Cafe</b> · Fresh Setiap Hari · Balikpapan
+      <div style="font-size:12px;color:#A8988B;margin-top:2px">Sertifikat Halal ID67020020653634 · Sejak 1998</div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Kami</a>
+      <a href="outlet.html">Cari Outlet</a>
+      <a href="katalog-saadah-bakery.pdf" download>Download Brosur PDF</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* DATA KATALOG RESMI DARI BROSUR SAADAH BAKERY */
+const PRODUK = [
+  // --- HALAMAN 1: ROTI COKELAT & KARAKTER ---
+  { id: "c-oreo", nama: "Coklat Oreo", cat: "Cokelat & Karakter", harga: 5000, detail: "Isi Coklat lezat · Topping Oreo crunchy", foto: "assets/products/coklat-oreo.jpg" },
+  { id: "c-redvelvet", nama: "Coklat Red Velvet", cat: "Cokelat & Karakter", harga: 5000, detail: "Isi Coklat · Topping taburan Red Velvet halus", foto: "assets/products/coklat-red-velvet.jpg" },
+  { id: "c-rainbow", nama: "Coklat Rainbow", cat: "Cokelat & Karakter", harga: 5000, detail: "Isi Coklat · Topping Seres Coklat & Rainbow", foto: "assets/products/coklat-rainbow.jpg" },
+  { id: "c-kacang-seres", nama: "Coklat Kacang Seres", cat: "Cokelat & Karakter", harga: 5000, detail: "Isi Coklat · Topping Kacang & Seres Coklat", foto: "assets/products/coklat-kacang-seres.jpg" },
+  { id: "c-kacang", nama: "Coklat Kacang", cat: "Cokelat & Karakter", harga: 5000, detail: "Isi Coklat · Topping Kacang sangrai gurih", foto: "assets/products/coklat-kacang.jpg" },
+  { id: "c-spider", nama: "Coklat Spider", cat: "Cokelat & Karakter", harga: 5000, detail: "Isi Coklat · Topping Coklat motif jaring laba-laba", foto: "assets/products/coklat-spider.jpg" },
+  { id: "c-casper", nama: "Coklat Casper", cat: "Cokelat & Karakter", harga: 5000, detail: "Isi Coklat · Topping Coklat Putih karakter Casper", foto: "assets/products/coklat-casper.jpg" },
+  { id: "mickey", nama: "Mickey Mouse", cat: "Cokelat & Karakter", harga: 5000, detail: "Isi Coklat · Topping Coklat karakter Mickey favorit", foto: "assets/products/mickey-mouse.jpg" },
+
+  // --- HALAMAN 2: DONAT & PASTRI ---
+  { id: "cromboloni", nama: "Cromboloni Crispy", cat: "Donat & Pastry", harga: 12000, detail: "Pastry renyah berlapis · Varian Coklat, Blueberry, Vanilla", foto: "assets/products/saadah-cromboloni-card.jpg" },
+  { id: "d-coklat", nama: "Donat Coklat", cat: "Donat & Pastry", harga: 5000, detail: "Topping Glaze Coklat tebal & taburan Kacang", foto: "assets/products/donat-coklat.jpg" },
+  { id: "d-redvelvet", nama: "Donat Red Velvet", cat: "Donat & Pastry", harga: 5000, detail: "Topping Red Velvet lembut memikat", foto: "assets/products/donat-red-velvet.jpg" },
+  { id: "d-oreo", nama: "Donat Oreo", cat: "Donat & Pastry", harga: 5000, detail: "Topping taburan biskuit Oreo renyah", foto: "assets/products/donat-oreo.jpg" },
+  { id: "d-greentea", nama: "Donat Green Tea", cat: "Donat & Pastry", harga: 5000, detail: "Topping Matcha Green Tea wangi menenangkan", foto: "assets/products/donat-greentea.jpg" },
+  { id: "d-sate", nama: "Donat Sate Mini", cat: "Donat & Pastry", harga: 8000, detail: "Donat tusuk aneka topping: Coklat, Red Velvet, Oreo, Coklat Putih", foto: "assets/products/donat-sate.jpg" },
+  { id: "d-bakar", nama: "Donat Bakar", cat: "Donat & Pastry", harga: 5000, detail: "Isi Vanilla lembut · Topping Seres Coklat dipanggang harum", foto: "assets/products/donat-bakar.jpg" },
+
+  // --- HALAMAN 3 & 4: ROTI BOY (MEXICAN BUN) ---
+  { id: "boy-coklat", nama: "Boy Coklat", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi Coklat leleh manis", foto: "assets/products/boy-coklat.jpg" },
+  { id: "boy-keju", nama: "Boy Keju", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi Keju gurih creamy", foto: "assets/products/boy-keju.jpg" },
+  { id: "boy-mocca", nama: "Boy Mocca", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi krim Mocca wangi", foto: "assets/products/boy-mocca.jpg" },
+  { id: "boy-vanilla", nama: "Boy Vanilla", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi Vanilla manis lembut", foto: "assets/products/boy-vanilla.jpg" },
+  { id: "boy-creamcheese", nama: "Boy Cream Cheese", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi Cream Cheese gurih mantap", foto: "assets/products/boy-cream-cheese.jpg" },
+  { id: "boy-tiramisu", nama: "Boy Tiramisu", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi pasta Tiramisu harum khas", foto: "assets/products/boy-tiramisu.jpg" },
+  { id: "boy-strawberry", nama: "Boy Strawberry", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi selai Strawberry segar", foto: "assets/products/boy-strawberry.jpg" },
+  { id: "boy-blueberry", nama: "Boy Blueberry", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi selai Blueberry harum", foto: "assets/products/boy-blueberry.jpg" },
+  { id: "boy-durian", nama: "Boy Durian", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi pasta Durian legit", foto: "assets/products/boy-durian.jpg" },
+  { id: "boy-nanas", nama: "Boy Nanas", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi selai Nanas manis segar", foto: "assets/products/boy-nanas.jpg" },
+  { id: "boy-srikaya", nama: "Boy Srikaya", cat: "Roti Boy", harga: 5000, detail: "Crust aroma kopi renyah · Isi selai Srikaya tradisional", foto: "assets/products/boy-srikaya.jpg" },
+
+  // --- HALAMAN 4 & 6: ROTI ASIN & PIZZA ---
+  { id: "pizza-spesial", nama: "Pizza Spesial Jumbo", cat: "Asin & Pizza", harga: 12000, detail: "Topping Sosis, Mayonais, Keju parut, Saos Tomat porsi besar", foto: "assets/products/pizza-spesial.jpg" },
+  { id: "pizza-kotak", nama: "Pizza Kotak", cat: "Asin & Pizza", harga: 6000, detail: "Topping Sosis melimpah, Keju gurih & Saos Tomat", foto: "assets/products/pizza-kotak.jpg" },
+  { id: "pizza-bunga", nama: "Pizza Bunga", cat: "Asin & Pizza", harga: 6000, detail: "Bentuk kelopak bunga cantik · Sosis, Keju, Saos Tomat", foto: "assets/products/pizza-bunga.jpg" },
+  { id: "pizza-panjang", nama: "Pizza Panjang", cat: "Asin & Pizza", harga: 6000, detail: "Topping potongan Sosis, Keju & Saos Tomat", foto: "assets/products/pizza-panjang.jpg" },
+  { id: "pizza-x", nama: "Pizza X", cat: "Asin & Pizza", harga: 6000, detail: "Topping Sosis silang X, Keju & Saos Tomat gurih", foto: "assets/products/pizza-x.jpg" },
+  { id: "pizza-pisang", nama: "Pizza Pisang", cat: "Asin & Pizza", harga: 6000, detail: "Roti pizza manis perpaduan irisan Pisang & Keju", foto: "assets/products/pizza-pisang.jpg" },
+  { id: "perahu-sosis", nama: "Perahu Sosis", cat: "Asin & Pizza", harga: 6000, detail: "Bentuk perahu roti empuk · Topping Sosis, Keju, Saos Tomat", foto: "assets/products/perahu-sosis.jpg" },
+  { id: "burger", nama: "Burger Sa'adah", cat: "Asin & Pizza", harga: 8000, detail: "Isi Daging Burger Patty, Keju lezat & Saos Tomat", foto: "assets/products/burger.jpg" },
+  { id: "burger-lipat", nama: "Burger Lipat", cat: "Asin & Pizza", harga: 7000, detail: "Isi Daging Burger, Topping Sosis & Saos Tomat", foto: "assets/products/burger-lipat.jpg" },
+  { id: "hot-dog", nama: "Hot Dog Sa'adah", cat: "Asin & Pizza", harga: 8000, detail: "Topping Sosis utuh panjang, taburan Keju & Saos Tomat", foto: "assets/products/hot-dog.jpg" },
+  { id: "roti-abon", nama: "Roti Abon", cat: "Asin & Pizza", harga: 6000, detail: "Topping Abon Sapi gurih mantap & sentuhan Saos", foto: "assets/products/roti-abon.jpg" },
+  { id: "roti-nugget", nama: "Roti Nugget", cat: "Asin & Pizza", harga: 7000, detail: "Topping Nugget gurih renyah, Keju & Saos Tomat", foto: "assets/products/roti-nugget.jpg" },
+
+  // --- HALAMAN 5: ROTI KLASIK & PISANG ---
+  { id: "pisang-coklat", nama: "Pisang Coklat", cat: "Klasik & Pisang", harga: 5000, detail: "Isi Coklat manis, Pisang raja legit & Topping Keju", foto: "assets/products/roti-coklat-pisang-ig.jpg" },
+  { id: "pisang-keju", nama: "Pisang Keju", cat: "Klasik & Pisang", harga: 5000, detail: "Isi Keju gurih, Pisang legit & Topping Keju parut", foto: "assets/products/pisang-keju.jpg" },
+  { id: "pisang-panjang", nama: "Pisang Panjang", cat: "Klasik & Pisang", harga: 5000, detail: "Isi Coklat, Pisang & Topping Keju bentuk kepang panjang", foto: "assets/products/pisang-panjang.jpg" },
+  { id: "coklat-keju", nama: "Coklat Keju Sisir", cat: "Klasik & Pisang", harga: 5000, detail: "Isi perpaduan Coklat manis & Keju gurih serta Topping Keju", foto: "assets/products/coklat-keju.jpg" },
+  { id: "keju-belah", nama: "Keju Belah", cat: "Klasik & Pisang", harga: 5000, detail: "Isi Keju lezat & Topping parutan Keju gurih melimpah", foto: "assets/products/keju-belah.jpg" },
+  { id: "roti-belah", nama: "Roti Belah Seres", cat: "Klasik & Pisang", harga: 5000, detail: "Selai Vanilla lembut, Topping Keju & Seres Coklat melimpah", foto: "assets/products/roti-belah-keju-seres-ig.jpg" },
+  { id: "kismis-bread", nama: "Kismis Bread Creamy", cat: "Klasik & Pisang", harga: 5000, detail: "Roti manis lembut bertabur kismis manis dan krim vanilla harum", foto: "assets/products/roti-kismis-bread-ig.jpg" },
+  { id: "roti-blueberry", nama: "Roti Blueberry", cat: "Klasik & Pisang", harga: 5000, detail: "Isi selai Blueberry segar manis & Topping Keju parut", foto: "assets/products/roti-blueberry.jpg" },
+
+  // --- MINUMAN & KOPI CAFE SA'ADAH ---
+  { id: "kopi-aren", nama: "Kopi Gula Aren (Signature)", cat: "Kopi & Minuman", harga: 15000, detail: "Espresso berkualitas, Susu Fresh Milk & Gula Aren murni khas Suaren", foto: "assets/products/coffee-suaren-latte-ig.jpg" },
+  { id: "brown-butter-pandan", nama: "Brown Butter Pandan Latte", cat: "Kopi & Minuman", harga: 18000, detail: "Aroma pandan harum berpadu gurihnya brown butter dan espresso spesial", foto: "assets/products/coffee-brown-butter-pandan-ig.jpg" },
+  { id: "strawberry-latte", nama: "Strawberry Coffee Latte", cat: "Kopi & Minuman", harga: 16000, detail: "Sensasi buah strawberry segar berpadu susu dingin dan espresso", foto: "assets/products/coffee-strawberry-latte-ig.jpg" },
+  { id: "matcha-latte", nama: "Matcha Latte", cat: "Kopi & Minuman", harga: 15000, detail: "Teh hijau matcha murni berpadu susu segar nikmat", foto: "assets/products/coffee-matcha-latte-ig.jpg" },
+  { id: "americano", nama: "Americano Arabica", cat: "Kopi & Minuman", harga: 13000, detail: "Double shot espresso segar dengan aroma biji kopi pilihan", foto: "assets/products/americano.jpg" },
+  { id: "butterscotch", nama: "Butterscotch Sea Salt", cat: "Kopi & Minuman", harga: 18000, detail: "Kopi creamy gurih manis Butterscotch & Sea Salt", foto: "assets/products/butterscotch.jpg" },
+  { id: "caramel-latte", nama: "Caramel Latte", cat: "Kopi & Minuman", harga: 16000, detail: "Espresso susu lembut berpadu sirup caramel harum", foto: "assets/products/caramel-latte.jpg" },
+  { id: "strawberry-cheese", nama: "Cheesecake Strawberry", cat: "Kopi & Minuman", harga: 15000, detail: "CS Signature minuman segar rasa Strawberry Cheesecake", foto: "assets/products/cheesecake-strawberry.jpg" },
+  { id: "red-velvet", nama: "Red Velvet Latte", cat: "Kopi & Minuman", harga: 15000, detail: "Rasa kue Red Velvet manis lembut disajikan dingin", foto: "assets/products/red-velvet.jpg" },
+  { id: "cokelat-premium", nama: "Cokelat Premium", cat: "Kopi & Minuman", harga: 14000, detail: "Cokelat pekat creamy favorit segala usia", foto: "assets/products/cokelat-premium.jpg" },
+  { id: "milo-dino", nama: "Milo Dinosaur", cat: "Kopi & Minuman", harga: 14000, detail: "Susu Milo kental dengan taburan bubuk Milo melimpah", foto: "assets/products/milo-dino.jpg" },
+  { id: "fresh-squash", nama: "Fresh Lemon Squash", cat: "Kopi & Minuman", harga: 13000, detail: "Soda segar dingin rasa jeruk lemon pelepas dahaga", foto: "assets/products/fresh-squash.jpg" },
+
+  // --- PAKET SNACK BOX RESMI (INSTAGRAM @saadahbakery_) ---
+  { id: "snackbox-a", nama: "Snack Box Paket A", cat: "Snack Box Acara", harga: 14000, detail: "Kombinasi Roti Manis + Risol Mayo + Air Mineral Cup · Minimal Order H-2", foto: "assets/products/saadah-snackbox-official.jpg" },
+  { id: "snackbox-b", nama: "Snack Box Paket B", cat: "Snack Box Acara", harga: 14000, detail: "Kombinasi Roti Boy + Pie Susu / Buah + Air Mineral Cup · Minimal Order H-2", foto: "assets/products/saadah-snackbox-official.jpg" },
+  { id: "snackbox-c", nama: "Snack Box Paket C", cat: "Snack Box Acara", harga: 17000, detail: "Kombinasi Roti Gurih Sosis + Roti Manis + Risol Mayo + Air Mineral · Minimal H-2", foto: "assets/products/saadah-snackbox-official.jpg" },
+  { id: "snackbox-d", nama: "Snack Box Paket D (Premium)", cat: "Snack Box Acara", harga: 22000, detail: "Kombinasi Cromboloni / Pastry + Roti Asin + Pie Buah + Air Mineral · Minimal H-2", foto: "assets/products/saadah-snackbox-official.jpg" }
+];
+
+const WA_NUMBER = "628125544777";
+const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+const cart = {};
+
+const gridEl = document.getElementById("productsGrid");
+const counterEl = document.getElementById("productCounter");
+const searchInput = document.getElementById("searchInput");
+let activeCat = "Semua";
+
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get("cat")) {
+  activeCat = urlParams.get("cat");
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    const isAct = btn.dataset.cat === activeCat;
+    btn.classList.toggle("active", isAct);
+    if (isAct && window.innerWidth <= 960) {
+      setTimeout(() => btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' }), 100);
+    }
+  });
+}
+
+function getFilteredList() {
+  const q = searchInput.value.trim().toLowerCase();
+  return PRODUK.filter(p => {
+    const matchC = activeCat === "Semua" || p.cat === activeCat;
+    const matchQ = !q || p.nama.toLowerCase().includes(q) || p.detail.toLowerCase().includes(q);
+    return matchC && matchQ;
+  });
+}
+
+function renderGrid() {
+  const list = getFilteredList();
+  gridEl.innerHTML = "";
+  counterEl.textContent = `Menampilkan ${list.length} produk pilihan`;
+
+  const cafeBanner = document.getElementById("cafeBanner");
+  if (cafeBanner) {
+    cafeBanner.style.display = (activeCat === "Kopi & Minuman") ? "flex" : "none";
+  }
+
+  if (list.length === 0) {
+    gridEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--text-muted)">
+      <p style="font-size:17px;font-weight:600">Menu tidak ditemukan</p>
+      <small>Coba gunakan kata kunci lain.</small>
+    </div>`;
+    return;
+  }
+
+  list.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    const qty = cart[p.id] ? cart[p.id].qty : 0;
+
+    card.innerHTML = `
+      <div class="card-thumb">
+        <img src="${p.foto}" alt="${p.nama}" loading="lazy" onerror="this.src='assets/products/hero-showcase.jpg'">
+        <span class="card-badge">${p.cat}</span>
+      </div>
+      <div class="card-content">
+        <h3>${p.nama}</h3>
+        <p class="card-desc">${p.detail}</p>
+        <div class="card-footer">
+          <span class="card-price">${rupiah(p.harga)}</span>
+          <button class="btn-add" type="button" onclick="addToCart('${p.id}')">
+            ${qty > 0 ? `+ Tambah (${qty})` : `+ Keranjang`}
+          </button>
+        </div>
+      </div>
+    `;
+    gridEl.appendChild(card);
+  });
+}
+
+function addToCart(id) {
+  const it = PRODUK.find(p => p.id === id);
+  if (!it) return;
+  cart[id] = cart[id] || { ...it, qty: 0 };
+  cart[id].qty++;
+  updateCart();
+  renderGrid();
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  updateCart();
+  renderGrid();
+  renderModal();
+}
+
+function clearCart() {
+  for (const k in cart) delete cart[k];
+  updateCart();
+  renderGrid();
+  closeCartModal();
+}
+
+function updateCart() {
+  const items = Object.values(cart);
+  const totalCount = items.reduce((s, it) => s + it.qty, 0);
+  const totalPrice = items.reduce((s, it) => s + it.harga * it.qty, 0);
+  const cartSection = document.getElementById("cartSection");
+
+  if (totalCount > 0) {
+    cartSection.style.display = "block";
+    document.getElementById("cartCount").textContent = totalCount;
+    document.getElementById("cartTotal").textContent = rupiah(totalPrice);
+    document.getElementById("cartSummary").textContent = items.map(it => `${it.nama} (${it.qty})`).slice(0, 3).join(", ") + (items.length > 3 ? "..." : "");
+  } else {
+    cartSection.style.display = "none";
+  }
+
+  const lines = items.map(it => `• ${it.nama} x${it.qty} = ${rupiah(it.harga * it.qty)}`).join("\n");
+  const waMsg = `Halo Sa'adah Bakery & Cafe, saya ingin memesan:\n\n${lines}\n\n*Total Pesanan:* ${rupiah(totalPrice)}\n\nMohon info ketersediaan stok & metode pengambilannya. Terima kasih!`;
+  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+  
+  document.getElementById("orderBtn").href = waUrl;
+  document.getElementById("modalWaBtn").href = waUrl;
+}
+
+function openCartModal() {
+  renderModal();
+  document.getElementById("cartModal").classList.add("open");
+}
+
+function closeCartModal() {
+  document.getElementById("cartModal").classList.remove("open");
+}
+
+function renderModal() {
+  const items = Object.values(cart);
+  const container = document.getElementById("modalCartItems");
+  const totalPrice = items.reduce((s, it) => s + it.harga * it.qty, 0);
+  document.getElementById("modalTotal").textContent = rupiah(totalPrice);
+
+  if (items.length === 0) {
+    container.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:24px 0">Keranjang masih kosong.</p>`;
+    return;
+  }
+
+  container.innerHTML = items.map(it => `
+    <div class="cart-row">
+      <div>
+        <div class="cart-row-title">${it.nama}</div>
+        <div class="cart-row-price">${rupiah(it.harga)} × ${it.qty} = ${rupiah(it.harga * it.qty)}</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty('${it.id}', -1)">-</button>
+        <span style="font-weight:700;font-size:14px;min-width:18px;text-align:center">${it.qty}</span>
+        <button class="qty-btn" onclick="changeQty('${it.id}', 1)">+</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+// Event Listeners
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.dataset.cat;
+    if (window.innerWidth <= 960) {
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    }
+    renderGrid();
+  });
+});
+
+searchInput.addEventListener("input", renderGrid);
+
+renderGrid();
+updateCart();
+</script>
+<!-- Lenis Smooth Scroll & GSAP + Motion Engine -->
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/js/motion-scroll.js"></script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cari Outlet — Sa'adah Bakery &amp; Cafe Balikpapan</title>
+<meta name="description" content="Temukan lokasi gerai outlet Sa'adah Bakery & Cafe di Balikpapan. Alamat lengkap, jam operasional, petunjuk rute, dan kontak WhatsApp.">
+<meta name="theme-color" content="#7A431D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#7A431D;
+  --primary-hover:#5F3213;
+  --dark:#2B170B;
+  --darker:#1E1007;
+  --brown:#8A5326;
+  --cream:#FDFBF7;
+  --gray-bg:#F8F4EE;
+  --line:#E8DDD1;
+  --text-main:#2D1F16;
+  --text-muted:#786455;
+  --accent-gold:#C58F5B;
+  --wa-green:#25D366;
+  --wa-green-dark:#1EBE5D;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--text-main);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+
+
+/* navbar */
+header{background:var(--primary);position:sticky;top:0;z-index:90;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.nav-container{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;flex-direction:column;color:#fff;text-decoration:none}
+.logo-title{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1;display:flex;align-items:center;gap:4px}
+.logo-title svg{width:18px;height:18px;fill:#fff}
+.logo-sub{font-size:10.5px;font-weight:700;letter-spacing:2.5px;color:#F0D9C8;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14.5px;font-weight:600}
+.nav-links a{color:#fff;transition:opacity .2s}
+.nav-links a:hover{opacity:.85}
+.nav-links a.active{font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.btn-pesan-nav{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);color:#fff;font-size:13.5px;font-weight:700;transition:all .2s}
+.btn-pesan-nav:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.btn-pesan-nav svg{width:16px;height:16px;fill:currentColor}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:6px}
+
+@media (max-width:860px){
+  .burger{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--primary);flex-direction:column;padding:22px;border-top:1px solid rgba(255,255,255,.15);box-shadow:0 12px 24px rgba(0,0,0,.15);gap:16px}
+  .nav-links.open{display:flex}
+}
+
+/* page banner */
+.page-header{background:var(--gray-bg);border-bottom:1px solid var(--line);padding:36px 0 30px;text-align:center}
+.page-header h1{font-size:32px;font-weight:800;color:var(--dark);margin-bottom:6px}
+.page-header p{color:var(--text-muted);font-size:15px;max-width:600px;margin:0 auto}
+
+/* outlet layout */
+.outlet-section{padding:50px 0 80px}
+.outlet-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:start}
+
+@media(max-width:900px){
+  .outlet-grid{grid-template-columns:1fr}
+}
+
+.outlet-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 6px 20px rgba(43,23,11,.04);display:flex;flex-direction:column;gap:18px}
+.outlet-badge-status{display:inline-flex;align-items:center;gap:6px;background:#F0FAF3;color:#1B6634;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;width:fit-content;border:1px solid #D1F0DC}
+.outlet-card h2{font-size:24px;font-weight:800;color:var(--dark)}
+.outlet-detail-list{display:flex;flex-direction:column;gap:14px;font-size:14.5px;color:var(--text-main)}
+.outlet-detail-item{display:flex;gap:12px;align-items:flex-start}
+.detail-icon{width:24px;color:var(--primary);flex-shrink:0;margin-top:2px}
+.outlet-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.btn-maps{background:var(--primary);color:#fff;font-weight:700;padding:12px 24px;border-radius:999px;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;transition:all .2s;border:2px solid var(--primary)}
+.btn-maps:hover{background:var(--primary-hover);border-color:var(--primary-hover);transform:translateY(-1px)}
+.btn-wa-outlet{background:var(--wa-green);color:#fff;font-weight:700;padding:12px 24px;border-radius:999px;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-wa-outlet:hover{background:var(--wa-green-dark);transform:translateY(-1px)}
+
+.map-container{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px rgba(43,23,11,.06);min-height:480px;height:100%}
+.map-container iframe{width:100%;height:100%;min-height:480px;border:0;display:block}
+
+/* facilities */
+.facilities-box{margin-top:40px;background:var(--gray-bg);border-radius:20px;padding:28px;border:1px solid var(--line)}
+.facilities-box h3{font-size:18px;font-weight:700;margin-bottom:16px;color:var(--dark)}
+.facility-tags{display:flex;flex-wrap:wrap;gap:10px}
+.facility-tag{background:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:12px;font-size:13.5px;font-weight:600;color:var(--text-main);display:inline-flex;align-items:center;gap:6px}
+
+/* footer */
+footer{background:var(--darker);color:#C4B2A2;font-size:13.5px;padding:40px 0 24px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:#E6D5C1}
+.footer-links a:hover{color:#fff}
+
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* GSAP Word Reveal Animation Styling - Total Isolation */
+.word-wrap {
+  display: inline-block !important;
+  overflow: hidden !important;
+  vertical-align: top !important;
+  margin: 0 0.25em 0 0 !important;
+  padding: 0 !important;
+  line-height: inherit !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+.word-wrap:last-child {
+  margin-right: 0 !important;
+}
+.word-wrap .word-inner {
+  display: inline-block !important;
+  transform: translateY(115%);
+  opacity: 0;
+  will-change: transform, opacity;
+  line-height: inherit !important;
+  text-transform: inherit !important;
+  letter-spacing: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Motion Card Physics & Hover */
+.motion-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
+  will-change: transform, box-shadow;
+}
+.motion-card:hover {
+  transform: translateY(-8px) scale(1.018) !important;
+  box-shadow: 0 18px 40px rgba(43,23,11,.15) !important;
+}
+.motion-card img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.motion-card:hover img {
+  transform: scale(1.08) !important;
+}
+
+</style>
+</head>
+<body>
+
+
+
+<!-- Header -->
+<header>
+  <div class="wrap">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-title">
+          Sa'adah
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </span>
+        <span class="logo-sub">BAKERY</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="produk.html">Produk</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="outlet.html" class="active">Outlet Kami</a>
+        <a href="https://wa.me/628125544777" target="_blank" rel="noopener" class="btn-pesan-nav">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+          Pesan Sekarang
+        </a>
+      </div>
+
+      <button class="burger" aria-label="Toggle Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="wrap">
+    <h1>Lokasi Gerai Sa'adah Bakery &amp; Cafe</h1>
+    <p>Kunjungi toko kami di Balikpapan untuk memilih aneka roti hangat langsung dari etalase atau menikmati racikan kopi segar.</p>
+  </div>
+</div>
+
+<!-- Outlet Main -->
+<section class="outlet-section">
+  <div class="wrap">
+    <div class="outlet-grid">
+      
+      <!-- Outlet Card -->
+      <div class="outlet-card motion-card">
+        <div class="outlet-badge-status">
+          <span>● Buka Setiap Hari (07.00 – 21.00 WITA)</span>
+        </div>
+        <h2>Outlet Batu Ampar (Pusat)</h2>
+        
+        <div class="outlet-detail-list">
+          <div class="outlet-detail-item">
+            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <strong>Alamat Lengkap:</strong>
+              <div>Ponpes Asy-Syifa, Jl. Soekarno Hatta KM 4,5 (Jl. Subulussalam), Batu Ampar, Kec. Balikpapan Utara, Kota Balikpapan, Kalimantan Timur 76136</div>
+            </div>
+          </div>
+
+          <div class="outlet-detail-item">
+            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div>
+              <strong>Jam Operasional:</strong>
+              <div>Senin – Minggu: 07.00 – 21.00 WITA</div>
+            </div>
+          </div>
+
+          <div class="outlet-detail-item">
+            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <strong>Kontak Telepon / WA:</strong>
+              <div>0812-5544-777</div>
+            </div>
+          </div>
+
+          <div class="outlet-detail-item">
+            <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <div>
+              <strong>Media Sosial Resmi:</strong>
+              <div>Instagram Bakery: <a href="https://www.instagram.com/saadahbakery_/" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">@saadahbakery_</a> · Cafe: <a href="https://www.instagram.com/cs.caffeesaadah/" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">@cs.caffeesaadah</a> · TikTok: <span style="font-weight:700">@saadah.bakery</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outlet-actions">
+          <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Subulussalam+Batu+Ampar+Balikpapan+Utara+Balikpapan" target="_blank" rel="noopener" class="btn-maps">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Petunjuk Rute Maps
+          </a>
+          <a href="https://wa.me/628125544777?text=Halo%20Sa'adah%2C%20saya%20ingin%20tanya%20arah%20lokasi%20toko." target="_blank" rel="noopener" class="btn-wa-outlet">
+            WhatsApp Outlet
+          </a>
+        </div>
+
+        <div class="facilities-box">
+          <h3>Fasilitas Outlet</h3>
+          <div class="facility-tags">
+            <span class="facility-tag">✓ Area Parkir</span>
+            <span class="facility-tag">✓ Roti Fresh Setiap Hari</span>
+            <span class="facility-tag">✓ Sa'adah Cafe (Dine In)</span>
+            <span class="facility-tag">✓ Pesanan Pre-Order Cepat</span>
+            <span class="facility-tag">✓ Pembayaran Tunai &amp; QRIS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Maps Embed -->
+      <div class="map-container">
+        <iframe title="Lokasi Sa'adah Bakery &amp; Cafe Balikpapan" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Jl.+Subulussalam,+Batu+Ampar,+Balikpapan+Utara,+Balikpapan&z=17&output=embed"></iframe>
+      </div>
+
+    </div>
+
+    <!-- Galeri Suasana Outlet & Dapur -->
+    <div style="margin-top:60px">
+      <div style="text-align:center;margin-bottom:32px">
+        <span style="font-size:13px;font-weight:700;color:var(--primary);letter-spacing:2px;text-transform:uppercase">GALERI GERAI &amp; DAPUR</span>
+        <h2 style="font-size:28px;font-weight:800;color:var(--dark);margin-top:6px">Suasana Toko &amp; Roti Hangat Kami</h2>
+        <p style="color:var(--text-muted);font-size:15px;max-width:640px;margin:8px auto 0">Lihat lebih dekat kenyamanan gerai Sa'adah Bakery &amp; Cafe di Batu Ampar serta aneka roti yang baru selesai dipanggang setiap harinya.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:24px">
+        <!-- Foto 1: Toko & Etalase -->
+        <div style="background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(43,23,11,.05);display:flex;flex-direction:column">
+          <div style="height:210px;overflow:hidden">
+            <img src="assets/products/saadah-storefront.jpg" alt="Etalase Sa'adah Bakery" style="width:100%;height:100%;object-fit:cover;transition:transform .3s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          </div>
+          <div style="padding:18px 20px">
+            <h4 style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px">Etalase &amp; Suasana Toko</h4>
+            <p style="font-size:13px;color:var(--text-muted);margin:0">Display roti tertata rapi, bersih dan higienis di rak kayu bersuasana hangat.</p>
+          </div>
+        </div>
+
+        <!-- Foto 2: Nampan Roti Fresh Dapur -->
+        <div style="background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(43,23,11,.05);display:flex;flex-direction:column">
+          <div style="height:210px;overflow:hidden">
+            <img src="assets/products/bakery-tray-full.jpg" alt="Nampan Roti Fresh Sa'adah" style="width:100%;height:100%;object-fit:cover;transition:transform .3s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          </div>
+          <div style="padding:18px 20px">
+            <h4 style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px">Dipanggang Segar Setiap Pagi</h4>
+            <p style="font-size:13px;color:var(--text-muted);margin:0">Nampan roti hangat baru keluar oven: Roti Boy, Roti Karakter, hingga Pizza Sosis.</p>
+          </div>
+        </div>
+
+        <!-- Foto 3: Cafe & Minuman Segar -->
+        <div style="background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(43,23,11,.05);display:flex;flex-direction:column">
+          <div style="height:210px;overflow:hidden">
+            <img src="assets/products/saadah-cafe-corner.jpg" alt="Sa'adah Cafe Corner" style="width:100%;height:100%;object-fit:cover;transition:transform .3s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          </div>
+          <div style="padding:18px 20px">
+            <h4 style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px">Area Cafe &amp; Kopi Aren</h4>
+            <p style="font-size:13px;color:var(--text-muted);margin:0">Nikmati racikan Es Kopi Susu Aren dan Cappuccino hangat sambil santai dine-in.</p>
+          </div>
+        </div>
+
+        <!-- Foto 4: Snack Box Pesanan Acara -->
+        <div style="background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 18px rgba(43,23,11,.05);display:flex;flex-direction:column">
+          <div style="height:210px;overflow:hidden">
+            <img src="assets/products/saadah-snackbox.jpg" alt="Paket Snack Box Sa'adah" style="width:100%;height:100%;object-fit:cover;transition:transform .3s" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          </div>
+          <div style="padding:18px 20px">
+            <h4 style="font-size:16px;font-weight:700;color:var(--dark);margin-bottom:4px">Pesanan Snack Box Acara</h4>
+            <p style="font-size:13px;color:var(--text-muted);margin:0">Kemasan kotak elegan &amp; higienis, pas untuk rapat instansi, arisan, dan syukuran.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Pelanggan Google Maps -->
+    <div style="margin-top:70px;background:var(--gray-bg);border-radius:24px;padding:40px 32px;border:1px solid var(--line)">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:32px">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:#fff;padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--dark);margin-bottom:10px">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+            Ulasan Google Maps Balikpapan
+          </div>
+          <h2 style="font-size:26px;font-weight:800;color:var(--dark);margin:0">Apa Kata Pelanggan Setia Sa'adah</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;background:#fff;padding:10px 20px;border-radius:16px;border:1px solid var(--line)">
+          <div style="font-size:32px;font-weight:800;color:var(--dark);line-height:1">4.8</div>
+          <div>
+            <div style="color:#F59E0B;font-size:16px;line-height:1">★★★★★</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px">Berdasarkan ulasan di Maps</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:20px">
+        <!-- Review 1 -->
+        <div style="background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="color:#F59E0B;font-size:14px;margin-bottom:8px">★★★★★</div>
+            <p style="font-size:13.5px;color:var(--text-main);line-height:1.6;margin:0 0 16px">"Roti langganan keluarga sejak lama di Batu Ampar. Rotinya empuk banget, variannya banyak, dan harganya murah mulai Rp5.000. Anak-anak paling suka roti Mickey Mouse &amp; Casper!"</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:12px">
+            <div style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">R</div>
+            <div>
+              <strong style="font-size:13.5px;display:block;color:var(--dark)">Ratna Sari</strong>
+              <small style="font-size:11.5px;color:var(--text-muted)">Local Guide Balikpapan</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div style="background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="color:#F59E0B;font-size:14px;margin-bottom:8px">★★★★★</div>
+            <p style="font-size:13.5px;color:var(--text-main);line-height:1.6;margin:0 0 16px">"Pernah order 120 kotak snack box untuk acara rapat dinas. Pelayanan WA sangat responsif, pengantaran on time, dan rotinya masih hangat. Semua peserta rapat puas."</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:12px">
+            <div style="width:36px;height:36px;border-radius:50%;background:#8A5326;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">H</div>
+            <div>
+              <strong style="font-size:13.5px;display:block;color:var(--dark)">Hendra Gunawan</strong>
+              <small style="font-size:11.5px;color:var(--text-muted)">Pelanggan Korporat</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div style="background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="color:#F59E0B;font-size:14px;margin-bottom:8px">★★★★★</div>
+            <p style="font-size:13.5px;color:var(--text-main);line-height:1.6;margin:0 0 16px">"Roti Boy rasa mocca dan vanillanya enak parah! Kulit luarnya wangi dan lembut. Tempatnya bersih, parkir mudah, dan sudah halal resmi ID67020020653634."</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:12px">
+            <div style="width:36px;height:36px;border-radius:50%;background:#C58F5B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">S</div>
+            <div>
+              <strong style="font-size:13.5px;display:block;color:var(--dark)">Siti Nurhaliza</strong>
+              <small style="font-size:11.5px;color:var(--text-muted)">Warga Balikpapan Utara</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div style="background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div style="color:#F59E0B;font-size:14px;margin-bottom:8px">★★★★★</div>
+            <p style="font-size:13.5px;color:var(--text-main);line-height:1.6;margin:0 0 16px">"Cafe-nya enak buat santai sore. Kopi susunya pas di lidah, rotinya freshly baked dipajang langsung di tray nampan. Pelayanannya ramah banget."</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:12px">
+            <div style="width:36px;height:36px;border-radius:50%;background:#2B170B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px">A</div>
+            <div>
+              <strong style="font-size:13.5px;display:block;color:var(--dark)">Ahmad Fauzi</strong>
+              <small style="font-size:11.5px;color:var(--text-muted)">Pecinta Kopi &amp; Bakery</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap footer-wrap">
+    <div>
+      <b>Sa'adah Bakery &amp; Cafe</b> · Fresh Setiap Hari · Balikpapan
+      <div style="font-size:12px;color:#A8988B;margin-top:2px">Sertifikat Halal ID67020020653634 · Sejak 1998</div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Beranda</a>
+      <a href="produk.html">Katalog Produk</a>
+      <a href="tentang.html">Tentang Kami</a>
+      <a href="katalog-saadah-bakery.pdf" download>Download Brosur PDF</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lenis Smooth Scroll & GSAP + Motion Engine -->
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/js/motion-scroll.js"></script>
+</body>
+</html>

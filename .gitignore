@@ -1,0 +1,12 @@
+# Subfolder project terpisah
+ardancast/
+
+# File konfigurasi / script lokal
+*.py
+*.log
+.system_generated/
+*.pem
+*.env
+
+# Asset temporary extraction
+assets/extracted/

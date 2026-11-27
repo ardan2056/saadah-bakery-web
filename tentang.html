@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tentang Kami — Sa'adah Bakery &amp; Cafe Balikpapan</title>
+<meta name="description" content="Cerita perjalanan, filosofi, dapur fresh, dan komitmen halal Sa'adah Bakery & Cafe di Balikpapan sejak 1998. Menghadirkan kehangatan toko roti tetangga dengan variasi roti manis modern.">
+<meta name="theme-color" content="#7A431D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#7A431D;
+  --primary-hover:#5F3213;
+  --dark:#2B170B;
+  --darker:#1E1007;
+  --brown:#8A5326;
+  --cream:#FDFBF7;
+  --gray-bg:#F8F4EE;
+  --line:#E8DDD1;
+  --text-main:#2D1F16;
+  --text-muted:#786455;
+  --accent-gold:#C58F5B;
+  --wa-green:#25D366;
+  --wa-green-dark:#1EBE5D;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--text-main);background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* navbar */
+header{background:var(--primary);position:sticky;top:0;z-index:90;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.nav-container{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;flex-direction:column;color:#fff;text-decoration:none}
+.logo-title{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1;display:flex;align-items:center;gap:4px}
+.logo-title svg{width:18px;height:18px;fill:#fff}
+.logo-sub{font-size:10.5px;font-weight:700;letter-spacing:2.5px;color:#F0D9C8;margin-top:2px}
+.nav-links{display:flex;align-items:center;gap:24px;font-size:14.5px;font-weight:600}
+.nav-links a{color:#fff;transition:opacity .2s}
+.nav-links a:hover{opacity:.85}
+.nav-links a.active{font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.btn-pesan-nav{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.8);color:#fff;font-size:13.5px;font-weight:700;transition:all .2s}
+.btn-pesan-nav:hover{background:rgba(255,255,255,.15);border-color:#fff}
+.btn-pesan-nav svg{width:16px;height:16px;fill:currentColor}
+.burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:6px}
+
+@media (max-width:860px){
+  .burger{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--primary);flex-direction:column;padding:22px;border-top:1px solid rgba(255,255,255,.15);box-shadow:0 12px 24px rgba(0,0,0,.15);gap:16px}
+  .nav-links.open{display:flex}
+}
+
+/* page banner */
+.page-header{background:var(--gray-bg);border-bottom:1px solid var(--line);padding:46px 0 38px;text-align:center}
+.page-header > span{font-size:13px;font-weight:700;color:var(--primary);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:8px}
+.page-header h1{font-size:clamp(28px, 4vw, 40px);font-weight:800;color:var(--dark);margin:0 0 10px;line-height:1.2}
+.page-header p{color:var(--text-muted);font-size:16px;max-width:680px;margin:0 auto;line-height:1.6}
+
+/* section generic */
+.section{padding:46px 0}
+.section-alt{background:var(--gray-bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* story grid */
+.story-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
+.story-img-box{position:relative}
+.story-main-img{border-radius:20px;overflow:hidden;box-shadow:0 12px 28px rgba(43,23,11,.08);border:1px solid var(--line)}
+.story-main-img img{width:100%;height:380px;object-fit:cover;display:block}
+.story-badge-float{position:absolute;bottom:-10px;right:-10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 8px 20px rgba(0,0,0,.08);display:flex;align-items:center;gap:12px}
+.story-badge-float strong{font-size:28px;font-weight:800;color:var(--primary);line-height:1}
+.story-badge-float span{font-size:12px;color:var(--text-muted);line-height:1.3;display:block}
+
+.story-content{display:flex;flex-direction:column;gap:12px}
+.story-tag{font-size:12.5px;font-weight:700;color:var(--primary);letter-spacing:1.5px;text-transform:uppercase}
+.story-content h2{font-size:clamp(24px, 3vw, 32px);font-weight:800;color:var(--dark);margin:0;line-height:1.25}
+.story-content p{color:var(--text-main);font-size:14.5px;line-height:1.65;margin:0}
+
+@media (max-width:900px){
+  .story-grid{grid-template-columns:1fr;gap:28px}
+  .story-badge-float{bottom:10px;right:10px}
+  .story-main-img img{height:300px}
+}
+
+/* 3 pilar cards */
+.pilar-header{text-align:center;max-width:700px;margin:0 auto 26px}
+.pilar-header > span{font-size:12.5px;font-weight:700;color:var(--primary);letter-spacing:1.5px;text-transform:uppercase}
+.pilar-header h2{font-size:clamp(24px, 3.2vw, 32px);font-weight:800;color:var(--dark);margin:6px 0 8px;line-height:1.25}
+.pilar-header p{color:var(--text-muted);font-size:14.5px;margin:0;line-height:1.5}
+
+.pilar-cards{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:20px;align-items:stretch}
+.pilar-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px;box-shadow:0 8px 24px rgba(43,23,11,.04);display:flex;flex-direction:column;gap:10px;height:100%;transition:all .3s ease}
+.pilar-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 18px 36px rgba(43,23,11,.12);border-color:var(--accent-gold)}
+.pilar-icon{width:48px;height:48px;border-radius:14px;background:rgba(122,67,29,.1);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.pilar-card h3{font-size:19px;font-weight:700;color:var(--dark);margin:0}
+.pilar-card p{font-size:13.5px;color:var(--text-muted);line-height:1.6;margin:0;flex-grow:1}
+
+/* stats counter bar */
+.stats-strip{background:var(--primary);color:#fff;padding:30px 0}
+.stats-strip-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:20px;text-align:center}
+.stat-item strong{display:block;font-size:32px;font-weight:800;line-height:1;margin-bottom:6px;color:#fff}
+.stat-item span{font-size:12.5px;color:#F0D9C8}
+
+/* halal banner */
+.halal-box{background:#fff;border:2px solid #E8DDD1;border-radius:20px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;box-shadow:0 8px 24px rgba(43,23,11,.04);margin-top:36px}
+.halal-left{display:flex;align-items:center;gap:20px}
+.halal-badge-img{width:64px;height:auto;flex-shrink:0}
+.halal-text h3{font-size:19px;font-weight:800;color:var(--dark);margin:0 0 4px}
+.halal-text p{font-size:13.5px;color:var(--text-muted);margin:0;max-width:540px;line-height:1.55}
+
+/* gallery grid */
+.gallery-section{padding:46px 0}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:18px;margin-top:26px}
+.gallery-item{border-radius:16px;overflow:hidden;height:210px;box-shadow:0 6px 18px rgba(43,23,11,.06);position:relative}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top, rgba(30,16,7,.9) 0%, rgba(30,16,7,0) 100%);color:#fff;padding:20px 14px 10px;font-size:12.5px;font-weight:600}
+
+/* cta banner */
+.cta-banner{background:linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);color:#fff;border-radius:22px;padding:38px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.cta-banner h2{font-size:28px;font-weight:800;margin:0}
+.cta-banner p{font-size:14.5px;color:#F0D9C8;max-width:600px;margin:0;line-height:1.6}
+.cta-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.btn-cta-gold{background:var(--accent-gold);color:#fff;font-weight:700;padding:12px 28px;border-radius:999px;font-size:14px;transition:all .2s}
+.btn-cta-gold:hover{background:#b07844;transform:translateY(-2px)}
+.btn-cta-white{background:#fff;color:var(--dark);font-weight:700;padding:12px 28px;border-radius:999px;font-size:14px;transition:all .2s}
+.btn-cta-white:hover{background:#F8F4EE;transform:translateY(-2px)}
+
+/* footer */
+footer{background:var(--darker);color:#C4B2A2;font-size:13.5px;padding:48px 0 24px;border-top:1px solid rgba(255,255,255,.06)}
+.footer-wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:#E6D5C1}
+.footer-links a:hover{color:#fff}
+
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* GSAP Word Reveal Animation Styling - Total Isolation */
+.word-wrap {
+  display: inline-block !important;
+  overflow: hidden !important;
+  vertical-align: top !important;
+  margin: 0 0.25em 0 0 !important;
+  padding: 0 !important;
+  line-height: inherit !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+.word-wrap:last-child {
+  margin-right: 0 !important;
+}
+.word-wrap .word-inner {
+  display: inline-block !important;
+  transform: translateY(115%);
+  opacity: 0;
+  will-change: transform, opacity;
+  line-height: inherit !important;
+  text-transform: inherit !important;
+  letter-spacing: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Motion Card Physics & Hover */
+.motion-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease !important;
+  will-change: transform, box-shadow;
+}
+.motion-card:hover {
+  transform: translateY(-8px) scale(1.018) !important;
+  box-shadow: 0 18px 40px rgba(43,23,11,.15) !important;
+}
+.motion-card img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.motion-card:hover img {
+  transform: scale(1.08) !important;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="wrap">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-title">
+          Sa'adah
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </span>
+        <span class="logo-sub">BAKERY</span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="produk.html">Produk</a>
+        <a href="tentang.html" class="active">Tentang Kami</a>
+        <a href="outlet.html">Outlet Kami</a>
+        <a href="https://wa.me/628125544777" target="_blank" rel="noopener" class="btn-pesan-nav">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+          Pesan Sekarang
+        </a>
+      </div>
+
+      <button class="burger" aria-label="Toggle Menu" onclick="document.getElementById('navLinks').classList.toggle('open')">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="wrap">
+    <span>TENTANG KAMI</span>
+    <h1>Cerita di Balik Kehangatan Sa'adah</h1>
+    <p>Menemani keluarga Balikpapan sejak 1998 dengan resep otentik, variasi roti manis modern, dan komitmen kehalalan resmi yang menenangkan hati.</p>
+  </div>
+</div>
+
+<!-- Story Section -->
+<section class="section">
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-img-box">
+        <div class="story-main-img">
+          <img src="assets/products/saadah-storefront.jpg" alt="Gerai Toko Saadah Bakery Batu Ampar">
+        </div>
+        <div class="story-badge-float">
+          <strong>25+</strong>
+          <span>Tahun Dedikasi<br>Toko Roti Keluarga</span>
+        </div>
+      </div>
+
+      <div class="story-content">
+        <span class="story-tag">SEJARAH &amp; PERJALANAN</span>
+        <h2>Dari Dapur Rumahan Hingga Bakery Kebanggaan Warga Balikpapan</h2>
+        <p>
+          Sa'adah Bakery bermula pada <strong>21 September 1998</strong> di Batu Ampar, Balikpapan Utara, didirikan oleh <strong>Ibu Sa'adah</strong> dengan misi sederhana: menyediakan roti yang empuk, manis gurihnya pas, dan selalu ramah di kantong masyarakat sekitar.
+        </p>
+        <p>
+          Berawal dari satu oven tradisional dan nampan roti rumahan, aroma harum adonan segar setiap pagi berhasil memikat hati para tetangga dan warga Balikpapan. Dari generasi ke generasi, Sa'adah Bakery terus bertransformasi menjadi toko roti modern tanpa pernah meninggalkan kehangatan pelayanan khas toko roti keluarga.
+        </p>
+        <p>
+          Kini, di gerai <strong>Ponpes Asy-Syifa, Jl. Soekarno Hatta KM 4,5 Batu Ampar</strong>, kami menyajikan lebih dari <strong>50 varian roti setiap hari</strong>—dari roti manis klasik, Roti Boy 11 rasa, Cromboloni crispy viral, hingga racikan kopi aren di Sa'adah Cafe.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Pilar Filosofi -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="pilar-header">
+      <span>FILOSOFI KAMI</span>
+      <h2>Tiga Nilai yang Menjaga Kepercayaan Anda</h2>
+      <p>Setiap adonan yang kami uleni dan setiap roti yang kami panggang berpegang teguh pada prinsip utama kami.</p>
+    </div>
+
+    <div class="pilar-cards">
+      <!-- Pilar 1 -->
+      <div class="pilar-card">
+        <div class="pilar-icon">✨</div>
+        <h3>Pas di Rasa</h3>
+        <p>Dibuat langsung di dapur kami sendiri dengan resep konsisten sejak 1998. Tekstur roti yang empuk lembut alami, tanpa bahan pengawet berbahaya, dengan isian melimpah yang memanjakan lidah.</p>
+      </div>
+
+      <!-- Pilar 2 -->
+      <div class="pilar-card">
+        <div class="pilar-icon">🏷️</div>
+        <h3>Pas di Harga</h3>
+        <p>Kami meyakini bahwa roti yang enak dan bergizi adalah hak setiap keluarga. Seluruh varian kami hadir dengan harga yang sangat bersahabat, mulai dari Rp5.000 untuk sarapan sehari-hari hingga paket acara.</p>
+      </div>
+
+      <!-- Pilar 3 -->
+      <div class="pilar-card">
+        <div class="pilar-icon">❤️</div>
+        <h3>Pas di Hati</h3>
+        <p>Pelayanan yang ramah, tulus, dan kekeluargaan. Didukung kepastian jaminan 100% Halal Indonesia resmi ID67020020653634, memberikan ketenangan penuh bagi setiap santapan keluarga Anda.</p>
+      </div>
+    </div>
+
+    <!-- Halal Guarantee Banner -->
+    <div class="halal-box">
+      <div class="halal-left">
+        <img src="assets/products/halal-logo-white.png" alt="Sertifikat Halal" class="halal-badge-img" style="filter:invert(1)">
+        <div class="halal-text">
+          <h3>Sertifikasi Halal Resmi Indonesia</h3>
+          <p>Seluruh bahan baku, proses pembuatan di dapur, hingga pengemasan telah diaudit dan bersertifikat resmi <strong>BPJPH / MUI No. ID67020020653634</strong>.</p>
+        </div>
+      </div>
+      <div style="font-weight:700;color:var(--primary);font-size:14px;background:var(--gray-bg);padding:10px 20px;border-radius:12px;border:1px solid var(--line)">
+        Terdaftar Resmi Sejak 2023
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Strip -->
+<div class="stats-strip">
+  <div class="wrap stats-strip-grid">
+    <div class="stat-item">
+      <strong>25+</strong>
+      <span>Tahun Melayani Balikpapan</span>
+    </div>
+    <div class="stat-item">
+      <strong>55+</strong>
+      <span>Pilihan Menu Roti &amp; Minuman</span>
+    </div>
+    <div class="stat-item">
+      <strong>1.500+</strong>
+      <span>Kapasitas Roti Fresh / Hari</span>
+    </div>
+    <div class="stat-item">
+      <strong>4.8 ★</strong>
+      <span>Rating Kepuasan di Google Maps</span>
+    </div>
+  </div>
+</div>
+
+<!-- Dapur & Galeri Kami -->
+<section class="gallery-section">
+  <div class="wrap">
+    <div style="text-align:center;max-width:640px;margin:0 auto">
+      <span style="font-size:13px;font-weight:700;color:var(--primary);letter-spacing:1.5px;text-transform:uppercase">DAPUR FRESH &amp; ETALASE</span>
+      <h2 style="font-size:30px;font-weight:800;color:var(--dark);margin:8px 0 10px">Kilas Suasana Sa'adah Bakery &amp; Cafe</h2>
+      <p style="color:var(--text-muted);font-size:15px;margin:0">Dipanggang hangat setiap pagi untuk memastikan setiap gigitan terasa empuk, wangi, dan segar.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- 1 -->
+      <div class="gallery-item">
+        <img src="assets/products/bakery-tray-full.jpg" alt="Nampan Roti Fresh Saadah">
+        <div class="gallery-label">Nampan Roti Hangat Fresh dari Oven</div>
+      </div>
+      <!-- 2 -->
+      <div class="gallery-item">
+        <img src="assets/products/saadah-storefront.jpg" alt="Gerai Toko Batu Ampar">
+        <div class="gallery-label">Etalase Toko Batu Ampar, Balikpapan</div>
+      </div>
+      <!-- 3 -->
+      <div class="gallery-item">
+        <img src="assets/products/saadah-cromboloni-card.jpg" alt="Cromboloni Saadah">
+        <div class="gallery-label">Cromboloni Crispy &amp; Pastry Modern</div>
+      </div>
+      <!-- 4 -->
+      <div class="gallery-item">
+        <img src="assets/products/saadah-cafe-corner.jpg" alt="Saadah Cafe Corner">
+        <div class="gallery-label">Area Cafe &amp; Minuman Kopi Aren</div>
+      </div>
+      <!-- 5 -->
+      <div class="gallery-item">
+        <img src="assets/products/roti-belah-keju-seres-ig.jpg" alt="Belah Keju Meses">
+        <div class="gallery-label">Roti Manis Belah Keju Meses Melimpah</div>
+      </div>
+      <!-- 6 -->
+      <div class="gallery-item">
+        <img src="assets/products/saadah-snackbox-official.jpg" alt="Snack Box Resmi">
+        <div class="gallery-label">Paket Snack Box Rapat &amp; Acara Spesial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section style="padding:0 0 80px">
+  <div class="wrap">
+    <div class="cta-banner">
+      <h2>Ingin Menikmati Roti Hangat Hari Ini?</h2>
+      <p>Kunjungi gerai kami di Batu Ampar atau pesan langsung melalui WhatsApp admin untuk pengantaran cepat dan pesanan snack box acara.</p>
+      <div class="cta-btns">
+        <a href="outlet.html" class="btn-cta-gold">Cari Lokasi Gerai</a>
+        <a href="https://wa.me/628125544777?text=Halo%20Saadah%20Bakery%2C%20saya%20ingin%20pesan%20roti." target="_blank" rel="noopener" class="btn-cta-white">Pesan via WhatsApp (0812-5544-777)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap footer-wrap">
+    <div>
+      <b>Sa'adah Bakery &amp; Cafe</b> · Fresh Setiap Hari · Balikpapan
+      <div style="font-size:12px;color:#A8988B;margin-top:2px">Sertifikat Halal ID67020020653634 · Sejak 1998 · Ponpes Asy-Syifa Km 4,5 Batu Ampar</div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Beranda</a>
+      <a href="produk.html">Katalog Produk</a>
+      <a href="tentang.html">Tentang Kami</a>
+      <a href="outlet.html">Outlet Kami</a>
+      <a href="katalog-saadah-bakery.pdf" download>Download Brosur PDF</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lenis Smooth Scroll & GSAP + Motion Engine -->
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/js/motion-scroll.js"></script>
+</body>
+</html>
